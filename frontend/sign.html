@@ -162,40 +162,39 @@
         const form=document.getElementById("loginForm");
         const message=document.getElementById("message");
 
-        form.addEventListener("submit",async function(event){
+        form.addEventListener("submit", async function(event){
           event.preventDefault();
           const data={
             email:document.getElementById("email").value,
             pass1:document.getElementById("password").value
-          }
-          const response=await fetch(
-            "http://127.0.0.1:8000/signup",{
-              method:"POST",
-              headers:{
-                "Content-Type": "application/json"
-              },body:JSON.stringify(data)
+          };
+          try {
+            const response=await fetch(
+              "/login",{
+                method:"POST",
+                headers:{
+                  "Content-Type": "application/json"
+                },body:JSON.stringify(data)
+              }
+            );
+
+            const poi=await response.json();
+
+            if(response.ok && poi.access_token){
+              message.style.color='green';
+              message.textContent="Login successful";
+              sessionStorage.setItem("access_token", poi.access_token);
+              window.location.href='home.html';
             }
-          )
-
-          const poi=await response.json();
-
-          if(response.ok){
-            message.style.color='green';
-            message.textContent="login succesful here"
-            
-          }
-          else{
+            else{
+              message.style.color='red';
+              message.textContent=Array.isArray(poi.detail)
+                ? poi.detail.map(e => e.msg).join(", ")
+                : (poi.detail || "Login failed");
+            }
+          } catch (error) {
             message.style.color='red';
-            message.textContent=poi.detail;
-          }
-          if(!poi.access_token){
-            console.log("token have not been created here");
-          }
-          else {
-            sessionStorage.setItem("access_token", poi.access_token);
-            
-            console.log(poi.access_token)
-            window.location.href='home.html';
+            message.textContent="Could not connect to the server.";
           }
         })
     </script>

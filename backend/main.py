@@ -23,29 +23,71 @@ app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_credentials=True,all
 def home_page():
   return "hello and welcome to the home page here"
 
-@app.post("/login")
-def login_page(asd:user,db:session=Depends(get_db)):
-  if asd.pass1==asd.pass2:
-    poi=hash_password(asd.pass2)
-    z=db.query(User).filter(User.email==asd.email).first()
-    z1=db.query(User).filter(User.phone==asd.phone).first()
-    if z:
-      raise HTTPException(status_code=404,detail="the email id that you have entered alredy exists in the database there")
-    if z1:
-      raise HTTPException(status_code=404,detail="the phone number that you have entered alredy exists in the database there")
-    
-    cu=User(name=asd.name,email=asd.email,phone=asd.phone,password=poi)
-    db.add(cu)
+
+from sqlalchemy.orm import Session
+
+@app.post("/register")
+def register_user(asd: user, db: Session = Depends(get_db)):
+
+    if asd.pass1 != asd.pass2:
+        raise HTTPException(
+            status_code=400,
+            detail="Passwords do not match"
+        )
+
+    existing_email = db.query(User).filter(
+        User.email == asd.email
+    ).first()
+
+    if existing_email:
+        raise HTTPException(
+            status_code=409,
+            detail="Email already exists"
+        )
+
+    existing_phone = db.query(User).filter(
+        User.phone == asd.phone
+    ).first()
+
+    if existing_phone:
+        raise HTTPException(
+            status_code=409,
+            detail="Phone number already exists"
+        )
+
+    hashed_password = hash_password(asd.pass1)
+
+    new_user = User(
+        name=asd.name,
+        email=asd.email,
+        phone=asd.phone,
+        password=hashed_password
+    )
+
+    db.add(new_user)
     db.commit()
-    db.refresh(cu)
-  return {"data":"the new data have been added in the database"}
+    db.refresh(new_user)
+
+    token = create_access_token(new_user.id)
+
+    return {
+        "message": "User created successfully",
+        "access_token": token,
+        "token_type": "bearer"
+    }
 
 
-@app.post("/signup")
+
+@app.get("/login")
+def login_page_get():
+  return FileResponse(FRONTEND_DIR / "sign.html")
+
+
+@app.post("/login")
 def sign_up(asd:signup,db:session=Depends(get_db)):
   z=db.query(User).filter(User.email==asd.email).first()
-  if (z is None or not verify_password(asd.pass1,z.password)): 
-    raise HTTPException(status_code=405,detail="the entered email or the password is wrong")
+  if z is None or not verify_password(asd.pass1,z.password): 
+    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="the enteredddd email or the password is wrong")
   
   token=create_access_token(z.id)
   
@@ -81,9 +123,9 @@ def view_expense_page(current_user:User=Depends(get_current_user),db:session=Dep
   return z
 
 
-@app.get("/login.html")
-def login_html():
-  return FileResponse(FRONTEND_DIR / "sign.html")
+# @app.get("/login.html")
+# def login_html():
+#   return FileResponse(FRONTEND_DIR / "sign.html")
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

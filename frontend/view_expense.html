@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expenses</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #5b5bd6;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .table-header {
+            padding: 22px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 20px;
+        }
+
+        #expense-count {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: #f8f9fd;
+        }
+
+        th, td {
+            padding: 17px 22px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #666;
+            font-size: 13px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #fafaff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .amount {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .category {
+            display: inline-block;
+            background: #eeeeff;
+            color: #4b4bb5;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            th, td {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div>
+                <h1>My Expenses</h1>
+                <p class="subtitle">
+                    View all your recorded expenses here.
+                </p>
+            </div>
+
+            <a href="home.html" class="back-btn">
+                ← Back to Home
+            </a>
+        </div>
+
+        <div class="table-container">
+
+            <div class="table-header">
+                <h2>Expense History</h2>
+                <span id="expense-count">0 expenses</span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date of Expense</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expense-table">
+                        <!-- Rows will be inserted using JavaScript -->
+                    </tbody>
+                </table>
+
+                <div id="empty-message" class="empty-message">
+                    No expenses found.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const table = document.getElementById("expense-table");
+        const emptyMessage = document.getElementById("empty-message");
+        const expenseCount = document.getElementById("expense-count");
+
+        // Sample data to demonstrate the table.
+        // Replace this array with data fetched from FastAPI.
+    async function loadexpense(){
+        const token=sessionStorage.getItem("access_token");
+        if(!token){
+          console.log("the sesionstorage is not having the access token there")
+          window.location.href='sign.html';
+        }
+        try{
+          const response=await fetch(
+            "http://127.0.0.1:8000/view",{
+              method:"GET",
+              headers:{
+                  "Authorization":`Bearer ${token}`
+                }
+            }
+          )
+          const poi=await response.json();
+          console.log(poi);
+           displayExpenses(poi);
+        }catch(error){
+          console.log("the try's error as occured here");
+        }
+    }
+    loadexpense();
+        const expenses = [
+            {
+                time: "2026-10-20",
+                amount: 250,
+                cat: "Food",
+                desc: "Lunch"
+            },
+            {
+                time: "2026-10-19",
+                amount: 120,
+                cat: "Travel",
+                desc: "Bus ticket"
+            },
+            {
+                time: "2026-10-18",
+                amount: 500,
+                cat: "Shopping",
+                desc: "Clothes"
+            }
+        ];
+
+        function displayExpenses(expenses) {
+            table.replaceChildren();
+
+            expenses.forEach(function(expense) {
+                const row = document.createElement("tr");
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = expense.time || "-";
+                row.appendChild(dateCell);
+
+                const amountCell = document.createElement("td");
+                amountCell.className = "amount";
+                amountCell.textContent =
+                    "₹" + Number(expense.amount).toLocaleString("en-IN");
+                row.appendChild(amountCell);
+
+                const categoryCell = document.createElement("td");
+                const category = document.createElement("span");
+                category.className = "category";
+                category.textContent = expense.cat || "-";
+                categoryCell.appendChild(category);
+                row.appendChild(categoryCell);
+
+                const descriptionCell = document.createElement("td");
+                descriptionCell.textContent = expense.desc || "-";
+                row.appendChild(descriptionCell);
+
+                table.appendChild(row);
+            });
+
+            expenseCount.textContent =
+                expenses.length + (expenses.length === 1 ? " expense" : " expenses");
+
+            emptyMessage.style.display =
+                expenses.length === 0 ? "block" : "none";
+        }
+
+        displayExpenses(expenses);
+    </script>
+
+</body>
+</html>

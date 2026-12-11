@@ -3,11 +3,11 @@ from fastapi import FastAPI,Depends,HTTPException,responses,status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from database import create_engine,Base,get_db,sessionmaker,sessionLoad,engine
-from schema import user,signup,expense
+from schema import user,signup,expense,income
 from auth import hash_password,verify_password,create_access_token,get_current_user
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import session
-from models import User,Expense
+from models import User,Expense,Income
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -100,7 +100,9 @@ def sign_up(asd:signup,db:session=Depends(get_db)):
 def home_page(current_user:User=Depends(get_current_user)):
   return {
     "message":"user has logged in succesfuly using jwt",
-    "user_id":current_user.id
+    "user_id":current_user.id,
+    "name":current_user.name,
+    "email":current_user.email
   }
   
 @app.post("/expense")
@@ -121,6 +123,31 @@ def view_expense_page(current_user:User=Depends(get_current_user),db:session=Dep
   z=db.query(Expense).filter(Expense.user_id==current_user.id).all()
   print(z)
   return z
+
+
+@app.post("/income")
+def add_income(asd:income,db:session=Depends(get_db),current_user:User=Depends(get_current_user)):
+  inc=Income(
+    amount=asd.amount,
+    source=asd.source,
+    date=asd.date,
+    payment_method=asd.payment_method,
+    user_id=current_user.id
+  )
+  db.add(inc)
+  db.commit()
+  db.refresh(inc)
+  return {
+    "message":"your income has been added to the database",
+    "income_id":inc.id,
+    "user_id":current_user.id,
+    "amount":inc.amount
+  }
+
+
+@app.get("/income")
+def view_income(current_user:User=Depends(get_current_user),db:session=Depends(get_db)):
+  return db.query(Income).filter(Income.user_id==current_user.id).all()
 
 
 # @app.get("/login.html")

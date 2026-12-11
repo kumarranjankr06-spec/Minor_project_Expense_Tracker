@@ -19,3 +19,10 @@ class expense(BaseModel):
   cat:str
   time:datetime
   desc:str
+
+
+class income(BaseModel):
+  amount:float
+  source:str
+  date:datetime
+  payment_method:str

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Remove Expense</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 70% 100%, rgba(124, 58, 237, 0.2) 0%, transparent 55%),
+                        radial-gradient(ellipse at 15% 15%, rgba(244, 63, 94, 0.12) 0%, transparent 45%),
+                        #090c1a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 32px 20px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #5b4fe9, #7c3aed);
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.32);
+            transition: opacity 0.2s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.92;
+        }
+
+        .status-banner {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 18px;
+        }
+
+        .status-banner.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+        }
+
+        .status-banner.error {
+            display: block;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fb7185;
+        }
+
+        .table-card {
+            background: #13182e;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .table-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .count-badge {
+            background: rgba(244, 63, 94, 0.15);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        th, td {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .category-pill {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.16);
+            color: #c4b5fd;
+            border: 1px solid rgba(129, 140, 248, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-weight: 700;
+            color: #fb7185;
+            white-space: nowrap;
+        }
+
+        .delete-btn {
+            background: rgba(225, 29, 72, 0.18);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s, transform 0.15s;
+        }
+
+        .delete-btn:hover:not(:disabled) {
+            background: #e11d48;
+            color: #ffffff;
+            border-color: #e11d48;
+            transform: translateY(-1px);
+        }
+
+        .delete-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 44px 20px;
+            color: #94a3b8;
+            font-size: 14px;
+            display: none;
+        }
+
+        .empty-state a {
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            th, td {
+                padding: 13px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Remove Expense</h1>
+                <p class="subtitle">View all your recorded expenses and delete any entry you no longer need.</p>
+            </div>
+            <a href="home.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="table-card">
+            <div class="table-header">
+                <h2>All Expenses</h2>
+                <span class="count-badge" id="expenseCount">0 expenses</span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseTableBody"></tbody>
+                </table>
+
+                <div id="emptyState" class="empty-state">
+                    No expenses found. <a href="expense.html">Add an expense</a> or <a href="home.html">return to Dashboard</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tableBody = document.getElementById("expenseTableBody");
+        const emptyState = document.getElementById("emptyState");
+        const expenseCount = document.getElementById("expenseCount");
+        const statusBanner = document.getElementById("statusBanner");
+
+        let expensesList = [];
+
+        function showStatus(message, type) {
+            statusBanner.textContent = message;
+            statusBanner.className = `status-banner ${type}`;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return "-";
+            const d = new Date(dateStr);
+            if (Number.isNaN(d.getTime())) return dateStr;
+            return d.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            });
+        }
+
+        async function deleteExpense(expenseId, buttonEl) {
+            const token = sessionStorage.getItem("access_token");
+            if (!token) {
+                window.location.href = "sign.html";
+                return;
+            }
+
+            buttonEl.disabled = true;
+            buttonEl.textContent = "Deleting...";
+
+            try {
+                const response = await fetch(`/expense/${expenseId}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                if (response.status === 401) {
+                    sessionStorage.removeItem("access_token");
+                    window.location.href = "sign.html";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    expensesList = expensesList.filter(item => item.id !== expenseId);
+                    renderExpenses();
+                    showStatus(data.message || "Expense deleted successfully.", "success");
+                } else {
+                    showStatus(data.detail || "Failed to delete expense.", "error");
+                    buttonEl.disabled = false;
+                    buttonEl.textContent = "Delete Expense";
+                }
+            } catch (error) {
+                showStatus("Could not connect to the server.", "error");
+                buttonEl.disabled = false;
+                buttonEl.textContent = "Delete Expense";
+            }
+        }
+
+        function renderExpenses() {
+            tableBody.replaceChildren();
+
+            const sorted = [...expensesList].sort(
+                (a, b) => new Date(b.time) - new Date(a.time) || (b.id || 0) - (a.id || 0)
+            );
+
+            sorted.forEach(expense => {
+                const row = document.createElement("tr");
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = formatDate(expense.time);
+                row.appendChild(dateCell);
+
+                const categoryCell = document.createElement("td");
+                const pill = document.createElement("span");
+                pill.className = "category-pill";
+                pill.textContent = expense.cat || "Other";
+                categoryCell.appendChild(pill);
+                row.appendChild(categoryCell);
+
+                const descCell = document.createElement("td");
+                descCell.textContent = expense.desc || "-";
+                row.appendChild(descCell);
+
+                const amountCell = document.createElement("td");
+                amountCell.className = "amount";
+                amountCell.textContent = `₹${Number(expense.amount).toLocaleString("en-IN")}`;
+                row.appendChild(amountCell);
+
+                const actionCell = document.createElement("td");
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "delete-btn";
+                delBtn.textContent = "Delete Expense";
+                delBtn.addEventListener("click", () => deleteExpense(expense.id, delBtn));
+                actionCell.appendChild(delBtn);
+                row.appendChild(actionCell);
+
+                tableBody.appendChild(row);
+            });
+
+            expenseCount.textContent =
+                `${sorted.length} ${sorted.length === 1 ? "expense" : "expenses"}`;
+            emptyState.style.display = sorted.length === 0 ? "block" : "none";
+        }
+
+        async function loadExpenses() {
+            const token = sessionStorage.getItem("access_token");
+            if (!token) {
+                window.location.href = "sign.html";
+                return;
+            }
+
+            try {
+                const response = await fetch("/view", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                if (response.status === 401) {
+                    sessionStorage.removeItem("access_token");
+                    window.location.href = "sign.html";
+                    return;
+                }
+
+                if (!response.ok) {
+                    showStatus("Failed to load expenses.", "error");
+                    return;
+                }
+
+                expensesList = await response.json();
+                renderExpenses();
+            } catch (error) {
+                showStatus("Could not connect to the server.", "error");
+            }
+        }
+
+        loadExpenses();
+    </script>
+</body>
+</html>

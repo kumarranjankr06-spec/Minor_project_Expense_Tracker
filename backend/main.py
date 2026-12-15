@@ -125,6 +125,29 @@ def view_expense_page(current_user:User=Depends(get_current_user),db:session=Dep
   return z
 
 
+@app.get("/remove")
+def remove_expense_page():
+  return FileResponse(FRONTEND_DIR / "remove.html")
+
+
+@app.get("/analytics")
+def analytics_page():
+  return FileResponse(FRONTEND_DIR / "analytics.html")
+
+
+@app.delete("/expense/{expense_id}")
+def delete_expense(expense_id:int,db:session=Depends(get_db),current_user:User=Depends(get_current_user)):
+  exp=db.query(Expense).filter(Expense.id==expense_id,Expense.user_id==current_user.id).first()
+  if exp is None:
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Expense not found")
+  db.delete(exp)
+  db.commit()
+  return {
+    "message":"Expense deleted successfully",
+    "expense_id":expense_id
+  }
+
+
 @app.post("/income")
 def add_income(asd:income,db:session=Depends(get_db),current_user:User=Depends(get_current_user)):
   inc=Income(

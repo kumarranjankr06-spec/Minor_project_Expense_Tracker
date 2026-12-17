@@ -1,268 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px 15px;
-            background: linear-gradient(135deg, #e8eaff, #f7f5ff);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 440px;
-            padding: 35px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 35px rgba(40, 40, 100, 0.12);
-        }
-
-        .logo {
-            width: 55px;
-            height: 55px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 18px;
-            border-radius: 15px;
-            background: #ecebff;
-            color: #5145cd;
-            font-size: 27px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #22223b;
-            font-size: 27px;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #77778a;
-            font-size: 14px;
-            margin-bottom: 27px;
-        }
-
-        .form-group {
-            margin-bottom: 17px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            color: #33334b;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px 13px;
-            border: 1px solid #dcdce8;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        input:focus {
-            border-color: #6257df;
-            box-shadow: 0 0 0 3px rgba(98, 87, 223, 0.12);
-        }
-
-        .password-box {
-            position: relative;
-        }
-
-        .password-box input {
-            padding-right: 55px;
-        }
-
-        .toggle-password {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: none;
-            color: #6257df;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        button[type="submit"] {
-            width: 100%;
-            padding: 13px;
-            margin-top: 5px;
-            background: #594ee0;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        button[type="submit"]:hover {
-            background: #4438c7;
-        }
-
-        #message {
-            margin-top: 15px;
-            font-size: 14px;
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        .signin {
-            margin-top: 22px;
-            text-align: center;
-            font-size: 14px;
-            color: #77778a;
-        }
-
-        .signin a {
-            color: #594ee0;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 25px 20px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-        }
-    </style>
+    <title>EXPENSO — Create Account</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
 </head>
+<body class="auth-page">
 
-<body>
-
-    <div class="container">
-
-        <div class="logo">🎓</div>
-
-        <h1>Create Account</h1>
-        <p class="subtitle">Register with your college details</p>
-
-        <form id="registerForm">
-
-            <div class="form-group">
-                <label for="name">Full Name</label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your full name"
-                    autocomplete="name"
-                    required
-                >
+    <main class="auth-shell auth-shell--register">
+        <div class="auth-top-row">
+            <div class="auth-brand">
+                <a href="index.html" class="brand">
+                    <span class="brand-square" aria-hidden="true"></span>
+                    <span class="brand-wordmark">EXPENSO</span>
+                </a>
+                <p class="auth-tagline">Track every rupee. Zero clutter.</p>
             </div>
+            <button type="button" class="btn-theme" id="themeToggle" aria-label="Switch to dark mode"></button>
+        </div>
 
-            <div class="form-group">
-                <label for="email">College Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="you@college.edu"
-                    autocomplete="email"
-                    required
-                >
-            </div>
+        <section class="auth-card">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Start tracking your income and daily expenses.</p>
 
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    placeholder="Enter 10-digit phone number"
-                    inputmode="numeric"
-                    maxlength="10"
-                    pattern="[0-9]{10}"
-                    autocomplete="tel"
-                    title="Enter a 10-digit phone number"
-                    required
-                >
-            </div>
+            <form id="registerForm">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
 
-            <div class="form-group">
-                <label for="password">Create Password</label>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input
+                            class="form-control"
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            inputmode="numeric"
+                            maxlength="10"
+                            pattern="[0-9]{10}"
+                            autocomplete="tel"
+                            title="Enter a 10-digit phone number"
+                            required
+                        >
+                    </div>
+                </div>
 
-                <div class="password-box">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
                     <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create a password"
-                        minlength="8"
-                        autocomplete="new-password"
+                        class="form-control"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
                         required
                     >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="password"
-                    >Show</button>
                 </div>
-            </div>
 
-            <div class="form-group">
-                <label for="confirmPassword">Confirm Password</label>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="password-box">
+                            <input
+                                class="form-control"
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Min. 8 characters"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                            >Show</button>
+                        </div>
+                    </div>
 
-                <div class="password-box">
-                    <input
-                        type="password"
-                        id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Re-enter your password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        data-target="confirmPassword"
-                    >Show</button>
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <div class="password-box">
+                            <input
+                                class="form-control"
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >Show</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <button type="submit">Create Account</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Create Account</button>
 
-            <p id="message" role="status" aria-live="polite"></p>
+                <p id="message" class="auth-message" role="status" aria-live="polite"></p>
+            </form>
 
-        </form>
-
-        <p class="signin">
-            Already have an account?
-            <a href="sign.html">Sign in</a>
-        </p>
-
-    </div>
+            <p class="auth-footer">
+                Already have an EXPENSO account?
+                <a href="sign.html">Sign in</a>
+            </p>
+        </section>
+    </main>
 
     <script>
         const form = document.getElementById("registerForm");
@@ -270,11 +133,9 @@
         const confirmPassword = document.getElementById("confirmPassword");
         const message = document.getElementById("message");
 
-        // Show or hide password
         document.querySelectorAll(".toggle-password").forEach(button => {
             button.addEventListener("click", function () {
                 const field = document.getElementById(this.dataset.target);
-
                 if (field.type === "password") {
                     field.type = "text";
                     this.textContent = "Hide";
@@ -285,17 +146,13 @@
             });
         });
 
-        // Check whether both passwords match
         function checkPasswords() {
             if (confirmPassword.value === "") {
                 confirmPassword.setCustomValidity("");
                 return;
             }
-
             if (password.value !== confirmPassword.value) {
-                confirmPassword.setCustomValidity(
-                    "Both passwords must match."
-                );
+                confirmPassword.setCustomValidity("Both passwords must match.");
             } else {
                 confirmPassword.setCustomValidity("");
             }
@@ -304,10 +161,8 @@
         password.addEventListener("input", checkPasswords);
         confirmPassword.addEventListener("input", checkPasswords);
 
-        // Handle registration form submission
         form.addEventListener("submit", async function (event) {
             event.preventDefault();
-
             checkPasswords();
 
             if (!form.checkValidity()) {
@@ -326,31 +181,27 @@
             try {
                 const response = await fetch("/register", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(user)
                 });
 
                 const data = await response.json();
 
                 if (response.ok) {
-                    message.style.color = "green";
-                    message.textContent = data.message || "User created successfully";
+                    message.style.color = "var(--green)";
+                    message.textContent = data.message || "Account created successfully.";
                     window.location.href = "sign.html";
                 } else {
-                    message.style.color = "red";
+                    message.style.color = "var(--red)";
                     message.textContent = Array.isArray(data.detail)
                         ? data.detail.map(e => e.msg).join(", ")
                         : (data.detail || "Registration failed");
                 }
             } catch (error) {
-                message.style.color = "red";
+                message.style.color = "var(--red)";
                 message.textContent = "Could not connect to the server.";
             }
         });
-
     </script>
-
 </body>
 </html>

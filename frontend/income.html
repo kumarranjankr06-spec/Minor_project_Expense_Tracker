@@ -3,228 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker | Add Income</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background: radial-gradient(ellipse at 70% 100%, rgba(124, 58, 237, 0.2) 0%, transparent 55%),
-                        radial-gradient(ellipse at 15% 15%, rgba(244, 63, 94, 0.12) 0%, transparent 45%),
-                        #090c1a;
-            color: #f8fafc;
-            min-height: 100vh;
-            padding: 32px 20px;
-        }
-
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-
-        .subtitle {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            background: linear-gradient(90deg, #5b4fe9, #7c3aed);
-            color: #ffffff;
-            padding: 11px 18px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.32);
-            transition: opacity 0.2s;
-        }
-
-        .back-btn:hover {
-            opacity: 0.92;
-        }
-
-        .status-banner {
-            display: none;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 18px;
-        }
-
-        .status-banner.success {
-            display: block;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
-        }
-
-        .status-banner.error {
-            display: block;
-            background: rgba(244, 63, 94, 0.14);
-            border: 1px solid rgba(244, 63, 94, 0.35);
-            color: #fb7185;
-        }
-
-        .form-card {
-            background: #13182e;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .card-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .card-header h2 {
-            font-size: 18px;
-            color: #ffffff;
-        }
-
-        .type-badge {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .card-body {
-            padding: 24px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #cbd5e1;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .required {
-            color: #fb7185;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            font-size: 15px;
-            color: #f8fafc;
-            background: #0d1124;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #10b981;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-        }
-
-        input[type="number"] {
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(1);
-            cursor: pointer;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 13px 18px;
-            background: linear-gradient(90deg, #059669, #10b981);
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
-            transition: opacity 0.2s, transform 0.15s;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.94;
-            transform: translateY(-1px);
-        }
-
-        @media (max-width: 640px) {
-            .card-body {
-                padding: 18px;
-            }
-        }
-    </style>
+    <title>EXPENSO — Add Income</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div>
-                <h1>Add Income</h1>
-                <p class="subtitle">Record your earnings and update your total balance.</p>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="home.html" class="brand">
+                <span class="brand-square" aria-hidden="true"></span>
+                <span class="brand-wordmark">EXPENSO</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="home.html" class="nav-link">Dashboard</a>
+                <a href="income.html" class="nav-link active">Add Income</a>
+                <a href="expense.html" class="nav-link">Add Expense</a>
+                <a href="view_expense.html" class="nav-link">Expenses</a>
+                <a href="remove.html" class="nav-link">Remove</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+            </nav>
+
+            <div class="topbar-right">
+                <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+                <button type="button" class="btn-logout" id="logoutBtn">Logout</button>
+                <button type="button" class="btn-theme" id="themeToggle" aria-label="Switch to dark mode"></button>
             </div>
-            <a href="home.html" class="back-btn">← Back to Home</a>
+        </div>
+    </header>
+
+    <main class="page-wrap narrow">
+        <div class="page-header">
+            <div>
+                <div class="page-eyebrow">NEW ENTRY</div>
+                <h1 class="page-title">Add Income</h1>
+                <p class="page-subtitle">Record your earnings and update your EXPENSO balance.</p>
+            </div>
+            <a href="home.html" class="btn btn-outline">← Dashboard</a>
         </div>
 
         <div id="message" class="status-banner" role="status" aria-live="polite"></div>
 
-        <div class="form-card">
+        <section class="card">
             <div class="card-header">
-                <h2>Income Details</h2>
-                <span class="type-badge">+ Income</span>
+                <h2 class="card-title">Income Details</h2>
+                <span class="badge badge-green">+ Income</span>
             </div>
 
-            <div class="card-body">
+            <div class="card-pad">
                 <form id="incomeForm">
                     <div class="form-group">
-                        <label for="amount">
+                        <label class="form-label" for="amount">
                             Income Amount (₹) <span class="required">*</span>
                         </label>
                         <input
+                            class="form-control amount-input"
                             type="number"
                             id="amount"
                             name="amount"
-                            placeholder="Enter amount"
+                            placeholder="0.00"
                             min="0.01"
                             step="0.01"
                             required
@@ -232,10 +70,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="source">
+                        <label class="form-label" for="source">
                             Source <span class="required">*</span>
                         </label>
-                        <select id="source" name="source" required>
+                        <select class="form-control" id="source" name="source" required>
                             <option value="" disabled selected>Select income source</option>
                             <option value="Salary">Salary</option>
                             <option value="Freelance">Freelance</option>
@@ -249,10 +87,11 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="date">
+                        <label class="form-label" for="date">
                             Date <span class="required">*</span>
                         </label>
                         <input
+                            class="form-control"
                             type="date"
                             id="date"
                             name="date"
@@ -261,10 +100,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="payment_method">
+                        <label class="form-label" for="payment_method">
                             Payment Method <span class="required">*</span>
                         </label>
-                        <select id="payment_method" name="payment_method" required>
+                        <select class="form-control" id="payment_method" name="payment_method" required>
                             <option value="" disabled selected>Select payment method</option>
                             <option value="Bank Transfer">Bank Transfer</option>
                             <option value="UPI">UPI</option>
@@ -275,13 +114,22 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="submit-btn">Add Income</button>
+                    <button type="submit" class="btn btn-income" style="width: 100%; padding: 13px;">Save Income</button>
                 </form>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <script>
+        document.getElementById("menuToggle").addEventListener("click", () => {
+            document.getElementById("navLinks").classList.toggle("open");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "sign.html";
+        });
+
         const form = document.getElementById("incomeForm");
         const message = document.getElementById("message");
         const dateInput = document.getElementById("date");

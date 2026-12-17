@@ -3,153 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker | Analytics</title>
+    <title>EXPENSO — Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background: radial-gradient(ellipse at 70% 100%, rgba(124, 58, 237, 0.2) 0%, transparent 55%),
-                        radial-gradient(ellipse at 15% 15%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
-                        #090c1a;
-            color: #f8fafc;
-            min-height: 100vh;
-            padding: 32px 20px 50px;
-        }
-
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-
-        .subtitle {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .filter-pill {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #13182e;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 9px 14px;
-            border-radius: 10px;
-        }
-
-        .filter-pill select {
-            background: transparent;
-            border: none;
-            color: #e2e8f0;
-            font-size: 13.5px;
-            font-weight: 500;
-            outline: none;
-            cursor: pointer;
-        }
-
-        .filter-pill select option {
-            background: #13182e;
-            color: #f8fafc;
-        }
-
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            background: linear-gradient(90deg, #5b4fe9, #7c3aed);
-            color: #ffffff;
-            padding: 11px 18px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.32);
-            transition: opacity 0.2s;
-        }
-
-        .back-btn:hover {
-            opacity: 0.92;
-        }
-
-        /* Takeaway Banner */
         .takeaway-card {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(124, 58, 237, 0.08));
-            border: 1px solid rgba(129, 140, 248, 0.28);
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-bottom: 22px;
+            background: var(--surface);
+            border: 2px solid var(--border-strong);
+            border-left: 6px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            margin-bottom: 24px;
             display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .takeaway-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: rgba(124, 58, 237, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
+            flex-direction: column;
+            gap: 4px;
         }
 
         .takeaway-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #c4b5fd;
-            margin-bottom: 3px;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
         }
 
         .takeaway-text {
-            font-size: 14px;
-            color: #e2e8f0;
-            line-height: 1.5;
+            font-size: 15px;
+            color: var(--ink);
+            line-height: 1.55;
         }
 
-        /* Metrics Grid */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 22px;
+            gap: 16px;
+            margin-bottom: 24px;
         }
 
         .metric-card {
-            background: #13182e;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
+            background: var(--surface);
+            border: 2px solid var(--border-strong);
+            border-radius: var(--radius);
             padding: 20px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -164,94 +61,61 @@
         }
 
         .metric-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink);
         }
 
         .metric-desc {
-            font-size: 11.5px;
-            color: #94a3b8;
+            font-size: 12px;
+            color: var(--ink-muted);
             margin-top: 2px;
         }
 
-        .metric-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
+        .metric-tag {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 4px;
+            background: var(--bg);
+            color: var(--ink);
             flex-shrink: 0;
         }
 
-        .icon-purple { background: rgba(124, 58, 237, 0.2); color: #c4b5fd; }
-        .icon-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
-        .icon-red { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
-        .icon-green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-        .icon-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-        .icon-cyan { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
-
         .metric-value {
-            font-size: 25px;
+            font-family: var(--font-display);
+            font-size: 26px;
             font-weight: 700;
-            color: #ffffff;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
             word-break: break-word;
+            line-height: 1.15;
         }
 
-        .metric-value.green { color: #34d399; }
-        .metric-value.red { color: #fb7185; }
+        .metric-value.green { color: var(--green); }
+        .metric-value.red { color: var(--red); }
 
         .metric-foot {
             font-size: 12.5px;
-            color: #94a3b8;
+            color: var(--ink-muted);
             line-height: 1.45;
             padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid var(--border);
         }
 
         .metric-foot strong {
-            color: #e2e8f0;
+            color: var(--ink);
         }
 
-        /* Charts Section */
         .charts-grid {
             display: grid;
             grid-template-columns: 1.25fr 1fr;
             gap: 20px;
-        }
-
-        .panel-card {
-            background: #13182e;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 22px 24px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-        }
-
-        .panel-header h2 {
-            font-size: 17px;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 4px;
-        }
-
-        .panel-sub {
-            font-size: 12.5px;
-            color: #94a3b8;
         }
 
         .chart-canvas-wrap {
@@ -260,13 +124,11 @@
             width: 100%;
         }
 
-        /* Essential vs Non-essential Breakdown */
         .split-layout {
             display: grid;
             grid-template-columns: 190px 1fr;
             align-items: center;
             gap: 22px;
-            flex: 1;
         }
 
         .doughnut-wrap {
@@ -283,16 +145,17 @@
         }
 
         .split-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 10px;
-            padding: 12px 14px;
+            background: var(--bg);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 13px 15px;
         }
 
         .split-box-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             margin-bottom: 5px;
         }
 
@@ -301,47 +164,32 @@
             align-items: center;
             gap: 8px;
             font-size: 13.5px;
-            font-weight: 600;
-            color: #f8fafc;
+            font-weight: 700;
+            color: var(--ink);
         }
 
         .dot {
             width: 10px;
             height: 10px;
-            border-radius: 50%;
+            border-radius: 2px;
             display: inline-block;
         }
 
-        .dot.essential { background: #10b981; }
-        .dot.discretionary { background: #f59e0b; }
+        .dot.essential { background: var(--green); }
+        .dot.discretionary { background: var(--accent); }
 
         .split-amt {
+            font-family: var(--font-display);
             font-size: 14px;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
         }
 
         .split-cats {
-            font-size: 11.5px;
-            color: #94a3b8;
+            font-size: 12px;
+            color: var(--ink-muted);
             line-height: 1.4;
-        }
-
-        .empty-state {
-            background: #13182e;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 48px 24px;
-            text-align: center;
-            color: #94a3b8;
-            font-size: 15px;
-            display: none;
-        }
-
-        .empty-state a {
-            color: #a5b4fc;
-            text-decoration: none;
-            font-weight: 600;
         }
 
         @media (max-width: 1050px) {
@@ -366,15 +214,42 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div>
-                <h1>Expense Analytics</h1>
-                <p class="subtitle">Simple, clear insights into how and where you spend your money.</p>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="home.html" class="brand">
+                <span class="brand-square" aria-hidden="true"></span>
+                <span class="brand-wordmark">EXPENSO</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="home.html" class="nav-link">Dashboard</a>
+                <a href="income.html" class="nav-link">Add Income</a>
+                <a href="expense.html" class="nav-link">Add Expense</a>
+                <a href="view_expense.html" class="nav-link">Expenses</a>
+                <a href="remove.html" class="nav-link">Remove</a>
+                <a href="analytics.html" class="nav-link active">Analytics</a>
+            </nav>
+
+            <div class="topbar-right">
+                <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+                <button type="button" class="btn-logout" id="logoutBtn">Logout</button>
+                <button type="button" class="btn-theme" id="themeToggle" aria-label="Switch to dark mode"></button>
             </div>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <div class="page-header">
+            <div>
+                <div class="page-eyebrow">INSIGHTS</div>
+                <h1 class="page-title">Expense Analytics</h1>
+                <p class="page-subtitle">Clear breakdown of how and where you spend in EXPENSO.</p>
+            </div>
+
             <div class="header-actions">
-                <div class="filter-pill">
-                    <span>📅</span>
+                <div class="select-box">
+                    <span class="select-box-label">Period</span>
                     <select id="timeFilter" aria-label="Filter analytics period">
                         <option value="all" selected>All Time</option>
                         <option value="30">Last 30 Days</option>
@@ -382,181 +257,178 @@
                         <option value="month">This Month</option>
                     </select>
                 </div>
-                <a href="home.html" class="back-btn">← Back to Home</a>
+                <a href="home.html" class="btn btn-outline">← Dashboard</a>
             </div>
         </div>
 
-        <div id="emptyState" class="empty-state">
-            No expenses found for this period. <a href="expense.html">Add an expense</a> to unlock your spending analytics.
+        <div id="emptyState" class="card empty-state" style="display: none;">
+            No expenses found for this period. <a href="expense.html">Add an expense</a> to unlock EXPENSO analytics.
         </div>
 
         <div id="analyticsContent">
-            <!-- Quick Plain-English Summary -->
             <div class="takeaway-card">
-                <div class="takeaway-icon">💡</div>
-                <div>
-                    <div class="takeaway-title">Quick Insight</div>
-                    <div class="takeaway-text" id="takeawayText">Loading your spending summary...</div>
-                </div>
+                <div class="takeaway-title">Quick Insight</div>
+                <div class="takeaway-text" id="takeawayText">Loading your spending summary...</div>
             </div>
 
-            <!-- 8 Analytics Metric Cards -->
             <section class="metrics-grid">
-                <!-- 1. Average Daily Spending -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Average Daily Spending</div>
-                            <div class="metric-desc">Average amount spent per day</div>
+                            <div class="metric-label">Avg Daily Spend</div>
+                            <div class="metric-desc">Per day across span</div>
                         </div>
-                        <div class="metric-icon icon-blue">📆</div>
+                        <span class="metric-tag">DAY</span>
                     </div>
                     <div class="metric-value" id="avgDailyVal">₹0</div>
                     <div class="metric-foot" id="avgDailyFoot">Calculating daily average...</div>
                 </div>
 
-                <!-- 2. Average Monthly Spending -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Average Monthly Spending</div>
-                            <div class="metric-desc">Average expenses per month</div>
+                            <div class="metric-label">Avg Monthly Spend</div>
+                            <div class="metric-desc">Per active month</div>
                         </div>
-                        <div class="metric-icon icon-purple">🗓️</div>
+                        <span class="metric-tag">MON</span>
                     </div>
                     <div class="metric-value" id="avgMonthlyVal">₹0</div>
                     <div class="metric-foot" id="avgMonthlyFoot">Calculating monthly average...</div>
                 </div>
 
-                <!-- 3. Highest Single Expense -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Highest Single Expense</div>
-                            <div class="metric-desc">Largest individual transaction</div>
+                            <div class="metric-label">Highest Expense</div>
+                            <div class="metric-desc">Largest transaction</div>
                         </div>
-                        <div class="metric-icon icon-red">⬆️</div>
+                        <span class="metric-tag">MAX</span>
                     </div>
-                    <div class="metric-value" id="highestVal">₹0</div>
+                    <div class="metric-value red" id="highestVal">₹0</div>
                     <div class="metric-foot" id="highestFoot">-</div>
                 </div>
 
-                <!-- 4. Lowest Single Expense -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Lowest Single Expense</div>
-                            <div class="metric-desc">Smallest individual transaction</div>
+                            <div class="metric-label">Lowest Expense</div>
+                            <div class="metric-desc">Smallest transaction</div>
                         </div>
-                        <div class="metric-icon icon-green">⬇️</div>
+                        <span class="metric-tag">MIN</span>
                     </div>
-                    <div class="metric-value" id="lowestVal">₹0</div>
+                    <div class="metric-value green" id="lowestVal">₹0</div>
                     <div class="metric-foot" id="lowestFoot">-</div>
                 </div>
 
-                <!-- 5. Most Expensive Category -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Most Expensive Category</div>
-                            <div class="metric-desc">Category with maximum spending</div>
+                            <div class="metric-label">Top Category</div>
+                            <div class="metric-desc">Highest spend category</div>
                         </div>
-                        <div class="metric-icon icon-amber">🏆</div>
+                        <span class="metric-tag">TOP</span>
                     </div>
                     <div class="metric-value" id="topCategoryVal">-</div>
                     <div class="metric-foot" id="topCategoryFoot">-</div>
                 </div>
 
-                <!-- 6. Spending Frequency -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Spending Frequency</div>
-                            <div class="metric-desc">Number of transactions</div>
+                            <div class="metric-label">Frequency</div>
+                            <div class="metric-desc">Total transactions</div>
                         </div>
-                        <div class="metric-icon icon-cyan">🔁</div>
+                        <span class="metric-tag">CNT</span>
                     </div>
                     <div class="metric-value" id="frequencyVal">0</div>
                     <div class="metric-foot" id="frequencyFoot">-</div>
                 </div>
 
-                <!-- 7. Expense Growth (%) -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Expense Growth (%)</div>
-                            <div class="metric-desc">Compared to previous month</div>
+                            <div class="metric-label">Monthly Growth</div>
+                            <div class="metric-desc">Vs previous month</div>
                         </div>
-                        <div class="metric-icon icon-purple">📈</div>
+                        <span class="metric-tag">MOM</span>
                     </div>
                     <div class="metric-value" id="growthVal">0%</div>
                     <div class="metric-foot" id="growthFoot">Comparing monthly totals...</div>
                 </div>
 
-                <!-- 8. Essential vs Non-essential -->
                 <div class="metric-card">
                     <div class="metric-top">
                         <div>
-                            <div class="metric-label">Essential vs Non-essential</div>
-                            <div class="metric-desc">Needs vs discretionary split</div>
+                            <div class="metric-label">Needs vs Wants</div>
+                            <div class="metric-desc">Essential / Non-essential</div>
                         </div>
-                        <div class="metric-icon icon-green">⚖️</div>
+                        <span class="metric-tag">MIX</span>
                     </div>
                     <div class="metric-value" id="essentialRatioVal">0% / 0%</div>
                     <div class="metric-foot" id="essentialRatioFoot">Necessary vs discretionary</div>
                 </div>
             </section>
 
-            <!-- Visual Charts -->
             <section class="charts-grid">
-                <!-- Monthly Trend Bar Chart -->
-                <div class="panel-card">
-                    <div class="panel-header">
+                <div class="card">
+                    <div class="card-header">
                         <div>
-                            <h2>Monthly Spending Trend</h2>
-                            <p class="panel-sub">See how your total spending changes month by month</p>
+                            <h2 class="card-title">Monthly Spending Trend</h2>
+                            <p class="card-sub">Total spending month by month</p>
                         </div>
                     </div>
-                    <div class="chart-canvas-wrap">
-                        <canvas id="monthlyTrendChart"></canvas>
+                    <div class="card-pad">
+                        <div class="chart-canvas-wrap">
+                            <canvas id="monthlyTrendChart"></canvas>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Essential vs Non-essential Doughnut Chart -->
-                <div class="panel-card">
-                    <div class="panel-header">
+                <div class="card">
+                    <div class="card-header">
                         <div>
-                            <h2>Essential vs Non-essential</h2>
-                            <p class="panel-sub">Distribution of necessary and discretionary spending</p>
+                            <h2 class="card-title">Essential vs Non-essential</h2>
+                            <p class="card-sub">Necessary vs discretionary spending</p>
                         </div>
                     </div>
-                    <div class="split-layout">
-                        <div class="doughnut-wrap">
-                            <canvas id="essentialChart"></canvas>
-                        </div>
-                        <div class="split-stats">
-                            <div class="split-box">
-                                <div class="split-box-top">
-                                    <span class="split-title"><span class="dot essential"></span> Essential (Needs)</span>
-                                    <span class="split-amt" id="essentialAmt">₹0 (0%)</span>
-                                </div>
-                                <div class="split-cats">Food, Ration, Bills, Healthcare, Education, Rent, Travel</div>
+                    <div class="card-pad">
+                        <div class="split-layout">
+                            <div class="doughnut-wrap">
+                                <canvas id="essentialChart"></canvas>
                             </div>
-                            <div class="split-box">
-                                <div class="split-box-top">
-                                    <span class="split-title"><span class="dot discretionary"></span> Non-essential</span>
-                                    <span class="split-amt" id="nonEssentialAmt">₹0 (0%)</span>
+                            <div class="split-stats">
+                                <div class="split-box">
+                                    <div class="split-box-top">
+                                        <span class="split-title"><span class="dot essential"></span> Essential (Needs)</span>
+                                        <span class="split-amt" id="essentialAmt">₹0 (0%)</span>
+                                    </div>
+                                    <div class="split-cats">Food, Ration, Bills, Healthcare, Education, Rent, Travel</div>
                                 </div>
-                                <div class="split-cats">Shopping, Entertainment, Other</div>
+                                <div class="split-box">
+                                    <div class="split-box-top">
+                                        <span class="split-title"><span class="dot discretionary"></span> Non-essential</span>
+                                        <span class="split-amt" id="nonEssentialAmt">₹0 (0%)</span>
+                                    </div>
+                                    <div class="split-cats">Shopping, Entertainment, Other</div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
         </div>
-    </div>
+    </main>
 
     <script>
+        document.getElementById("menuToggle").addEventListener("click", () => {
+            document.getElementById("navLinks").classList.toggle("open");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "sign.html";
+        });
+
         const ESSENTIAL_CATEGORIES = new Set([
             "Food",
             "Ration",
@@ -632,7 +504,6 @@
 
             const totalSpent = expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
 
-            // 1. Average Daily Spending (across day span from earliest to latest expense in view)
             const validDates = expenses
                 .map(e => new Date(e.time))
                 .filter(d => !Number.isNaN(d.getTime()))
@@ -648,7 +519,6 @@
             document.getElementById("avgDailyFoot").innerHTML =
                 `Total <strong>${formatINR(totalSpent)}</strong> over <strong>${spanDays}</strong> ${spanDays === 1 ? "day" : "days"}`;
 
-            // 2. Average Monthly Spending (across distinct months in filtered expenses)
             const monthlyMap = {};
             expenses.forEach(e => {
                 const d = new Date(e.time);
@@ -662,20 +532,18 @@
             document.getElementById("avgMonthlyFoot").innerHTML =
                 `Averaged across <strong>${monthCount}</strong> active ${monthCount === 1 ? "month" : "months"}`;
 
-            // 3 & 4. Highest & Lowest Single Expense
             const sortedByAmount = [...expenses].sort((a, b) => Number(a.amount) - Number(b.amount));
             const lowest = sortedByAmount[0];
             const highest = sortedByAmount[sortedByAmount.length - 1];
 
             document.getElementById("highestVal").textContent = formatINR(highest.amount);
             document.getElementById("highestFoot").innerHTML =
-                `<strong>${escapeHtml(highest.cat || "Other")}</strong>${highest.desc && highest.desc !== "None" ? ` (${escapeHtml(highest.desc)})` : ""} • ${escapeHtml(formatDate(highest.time))}`;
+                `<strong>${escapeHtml(highest.cat || "Other")}</strong>${highest.desc && highest.desc !== "None" ? ` (${escapeHtml(highest.desc)})` : ""} · ${escapeHtml(formatDate(highest.time))}`;
 
             document.getElementById("lowestVal").textContent = formatINR(lowest.amount);
             document.getElementById("lowestFoot").innerHTML =
-                `<strong>${escapeHtml(lowest.cat || "Other")}</strong>${lowest.desc && lowest.desc !== "None" ? ` (${escapeHtml(lowest.desc)})` : ""} • ${escapeHtml(formatDate(lowest.time))}`;
+                `<strong>${escapeHtml(lowest.cat || "Other")}</strong>${lowest.desc && lowest.desc !== "None" ? ` (${escapeHtml(lowest.desc)})` : ""} · ${escapeHtml(formatDate(lowest.time))}`;
 
-            // 5. Most Expensive Category
             const catTotals = {};
             expenses.forEach(e => {
                 const cat = e.cat || "Other";
@@ -688,14 +556,12 @@
             document.getElementById("topCategoryFoot").innerHTML =
                 `<strong>${formatINR(topCatAmt)}</strong> spent (<strong>${topCatPct}%</strong> of total)`;
 
-            // 6. Spending Frequency
             const count = expenses.length;
             const avgPerMonthTx = (count / monthCount).toFixed(1);
             document.getElementById("frequencyVal").textContent = `${count} ${count === 1 ? "txn" : "txns"}`;
             document.getElementById("frequencyFoot").innerHTML =
                 `About <strong>${avgPerMonthTx}</strong> transactions per month`;
 
-            // 7. Expense Growth (%) — always computed from allExpenses month-over-month so "This Month" still compares to previous month!
             const allMonthlyMap = {};
             allExpenses.forEach(e => {
                 const d = new Date(e.time);
@@ -733,7 +599,6 @@
                     `<strong>${escapeHtml(formatMonthKey(latestKey))}</strong> (${formatINR(latestAmt)}) vs <strong>${escapeHtml(formatMonthKey(prevKey))}</strong> (${formatINR(prevAmt)})`;
             }
 
-            // 8. Essential vs Non-essential
             let essentialTotal = 0;
             let nonEssentialTotal = 0;
             expenses.forEach(e => {
@@ -750,17 +615,23 @@
 
             document.getElementById("essentialRatioVal").textContent = `${essPct}% / ${nonEssPct}%`;
             document.getElementById("essentialRatioFoot").innerHTML =
-                `<strong>${formatINR(essentialTotal)}</strong> essential • <strong>${formatINR(nonEssentialTotal)}</strong> non-essential`;
+                `<strong>${formatINR(essentialTotal)}</strong> essential · <strong>${formatINR(nonEssentialTotal)}</strong> non-essential`;
 
             document.getElementById("essentialAmt").textContent = `${formatINR(essentialTotal)} (${essPct}%)`;
             document.getElementById("nonEssentialAmt").textContent = `${formatINR(nonEssentialTotal)} (${nonEssPct}%)`;
 
-            // Plain-English Takeaway
             document.getElementById("takeawayText").innerHTML =
                 `You made <strong>${count}</strong> ${count === 1 ? "expense" : "expenses"} totaling <strong>${formatINR(totalSpent)}</strong> (averaging <strong>${formatINR(Math.round(avgDaily))}/day</strong>). ` +
                 `Your highest spending category is <strong>${escapeHtml(topCat)}</strong> (${topCatPct}%), and <strong>${essPct}%</strong> of your spending goes toward essential needs.`;
 
-            // Render Monthly Trend Bar Chart
+            const styles = getComputedStyle(document.documentElement);
+            const inkColor = styles.getPropertyValue("--ink").trim() || "#111111";
+            const accentColor = styles.getPropertyValue("--accent").trim() || "#FF4D00";
+            const mutedColor = styles.getPropertyValue("--ink-muted").trim() || "#57554E";
+            const gridColor = styles.getPropertyValue("--chart-grid").trim() || "#E4E2DA";
+            const surfaceColor = styles.getPropertyValue("--surface").trim() || "#FFFFFF";
+            const greenColor = styles.getPropertyValue("--green").trim() || "#0A7E48";
+
             const chartMonths = Object.keys(monthlyMap).sort();
             const monthlyCtx = document.getElementById("monthlyTrendChart").getContext("2d");
             if (monthlyChartInstance) monthlyChartInstance.destroy();
@@ -771,10 +642,10 @@
                     datasets: [{
                         label: "Total Spent",
                         data: chartMonths.map(k => monthlyMap[k]),
-                        backgroundColor: "rgba(124, 58, 237, 0.78)",
-                        borderColor: "#a78bfa",
-                        borderWidth: 1,
-                        borderRadius: 8
+                        backgroundColor: inkColor,
+                        hoverBackgroundColor: accentColor,
+                        borderRadius: 4,
+                        maxBarThickness: 48
                     }]
                 },
                 options: {
@@ -783,9 +654,11 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: "#0d1124",
-                            borderColor: "rgba(255,255,255,0.12)",
-                            borderWidth: 1,
+                            backgroundColor: "#111111",
+                            titleColor: "#FFFFFF",
+                            bodyColor: "#FFFFFF",
+                            padding: 10,
+                            cornerRadius: 6,
                             callbacks: {
                                 label: ctx => ` Spent: ${formatINR(ctx.parsed.y)}`
                             }
@@ -794,13 +667,14 @@
                     scales: {
                         x: {
                             grid: { display: false },
-                            ticks: { color: "#94a3b8" }
+                            ticks: { color: mutedColor, font: { weight: "600" } }
                         },
                         y: {
                             beginAtZero: true,
-                            grid: { color: "rgba(255,255,255,0.06)" },
+                            grid: { color: gridColor },
                             ticks: {
-                                color: "#94a3b8",
+                                color: mutedColor,
+                                font: { weight: "600" },
                                 callback: val => `₹${Number(val).toLocaleString("en-IN")}`
                             }
                         }
@@ -808,7 +682,6 @@
                 }
             });
 
-            // Render Essential vs Non-essential Doughnut Chart
             const essCtx = document.getElementById("essentialChart").getContext("2d");
             if (essentialChartInstance) essentialChartInstance.destroy();
             essentialChartInstance = new Chart(essCtx, {
@@ -817,21 +690,23 @@
                     labels: ["Essential", "Non-essential"],
                     datasets: [{
                         data: [essentialTotal, nonEssentialTotal],
-                        backgroundColor: ["#10b981", "#f59e0b"],
-                        borderColor: "#13182e",
+                        backgroundColor: [greenColor, accentColor],
+                        borderColor: surfaceColor,
                         borderWidth: 3
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: true,
-                    cutout: "62%",
+                    cutout: "60%",
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: "#0d1124",
-                            borderColor: "rgba(255,255,255,0.12)",
-                            borderWidth: 1,
+                            backgroundColor: "#111111",
+                            titleColor: "#FFFFFF",
+                            bodyColor: "#FFFFFF",
+                            padding: 10,
+                            cornerRadius: 6,
                             callbacks: {
                                 label: ctx => {
                                     const val = ctx.parsed || 0;
@@ -855,9 +730,7 @@
             try {
                 const response = await fetch("/view", {
                     method: "GET",
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` }
                 });
 
                 if (response.status === 401) {
@@ -880,6 +753,9 @@
         }
 
         document.getElementById("timeFilter").addEventListener("change", renderAnalytics);
+        window.addEventListener("expenso:themechange", () => {
+            if (allExpenses.length) renderAnalytics();
+        });
         loadAnalytics();
     </script>
 </body>

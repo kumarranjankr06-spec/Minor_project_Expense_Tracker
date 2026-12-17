@@ -3,243 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker | Remove Expense</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background: radial-gradient(ellipse at 70% 100%, rgba(124, 58, 237, 0.2) 0%, transparent 55%),
-                        radial-gradient(ellipse at 15% 15%, rgba(244, 63, 94, 0.12) 0%, transparent 45%),
-                        #090c1a;
-            color: #f8fafc;
-            min-height: 100vh;
-            padding: 32px 20px;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 0 auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 24px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-
-        .subtitle {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            background: linear-gradient(90deg, #5b4fe9, #7c3aed);
-            color: #ffffff;
-            padding: 11px 18px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 6px 18px rgba(109, 40, 217, 0.32);
-            transition: opacity 0.2s;
-        }
-
-        .back-btn:hover {
-            opacity: 0.92;
-        }
-
-        .status-banner {
-            display: none;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 18px;
-        }
-
-        .status-banner.success {
-            display: block;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            color: #34d399;
-        }
-
-        .status-banner.error {
-            display: block;
-            background: rgba(244, 63, 94, 0.14);
-            border: 1px solid rgba(244, 63, 94, 0.35);
-            color: #fb7185;
-        }
-
-        .table-card {
-            background: #13182e;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .table-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .table-header h2 {
-            font-size: 18px;
-            color: #ffffff;
-        }
-
-        .count-badge {
-            background: rgba(244, 63, 94, 0.15);
-            color: #fb7185;
-            border: 1px solid rgba(244, 63, 94, 0.3);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .table-scroll {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        thead {
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        th, td {
-            padding: 16px 22px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        th {
-            color: #94a3b8;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            white-space: nowrap;
-        }
-
-        td {
-            font-size: 14px;
-            color: #e2e8f0;
-        }
-
-        tbody tr:hover {
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .category-pill {
-            display: inline-block;
-            background: rgba(99, 102, 241, 0.16);
-            color: #c4b5fd;
-            border: 1px solid rgba(129, 140, 248, 0.25);
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .amount {
-            font-weight: 700;
-            color: #fb7185;
-            white-space: nowrap;
-        }
-
-        .delete-btn {
-            background: rgba(225, 29, 72, 0.18);
-            color: #fb7185;
-            border: 1px solid rgba(244, 63, 94, 0.4);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.2s, color 0.2s, transform 0.15s;
-        }
-
-        .delete-btn:hover:not(:disabled) {
-            background: #e11d48;
-            color: #ffffff;
-            border-color: #e11d48;
-            transform: translateY(-1px);
-        }
-
-        .delete-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 44px 20px;
-            color: #94a3b8;
-            font-size: 14px;
-            display: none;
-        }
-
-        .empty-state a {
-            color: #a5b4fc;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        @media (max-width: 640px) {
-            th, td {
-                padding: 13px 14px;
-            }
-        }
-    </style>
+    <title>EXPENSO — Remove Expense</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div>
-                <h1>Remove Expense</h1>
-                <p class="subtitle">View all your recorded expenses and delete any entry you no longer need.</p>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="home.html" class="brand">
+                <span class="brand-square" aria-hidden="true"></span>
+                <span class="brand-wordmark">EXPENSO</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="home.html" class="nav-link">Dashboard</a>
+                <a href="income.html" class="nav-link">Add Income</a>
+                <a href="expense.html" class="nav-link">Add Expense</a>
+                <a href="view_expense.html" class="nav-link">Expenses</a>
+                <a href="remove.html" class="nav-link active">Remove</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+            </nav>
+
+            <div class="topbar-right">
+                <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+                <button type="button" class="btn-logout" id="logoutBtn">Logout</button>
+                <button type="button" class="btn-theme" id="themeToggle" aria-label="Switch to dark mode"></button>
             </div>
-            <a href="home.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="page-wrap medium">
+        <div class="page-header">
+            <div>
+                <div class="page-eyebrow">MANAGE</div>
+                <h1 class="page-title">Remove Expense</h1>
+                <p class="page-subtitle">Delete any expense entry you no longer need from your EXPENSO records.</p>
+            </div>
+            <a href="home.html" class="btn btn-outline">← Dashboard</a>
         </div>
 
         <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-        <div class="table-card">
-            <div class="table-header">
-                <h2>All Expenses</h2>
-                <span class="count-badge" id="expenseCount">0 expenses</span>
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">All Expenses</h2>
+                <span class="badge badge-red tabular" id="expenseCount">0 expenses</span>
             </div>
 
             <div class="table-scroll">
@@ -256,14 +65,23 @@
                     <tbody id="expenseTableBody"></tbody>
                 </table>
 
-                <div id="emptyState" class="empty-state">
+                <div id="emptyState" class="empty-state" style="display: none;">
                     No expenses found. <a href="expense.html">Add an expense</a> or <a href="home.html">return to Dashboard</a>.
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <script>
+        document.getElementById("menuToggle").addEventListener("click", () => {
+            document.getElementById("navLinks").classList.toggle("open");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "sign.html";
+        });
+
         const tableBody = document.getElementById("expenseTableBody");
         const emptyState = document.getElementById("emptyState");
         const expenseCount = document.getElementById("expenseCount");
@@ -300,9 +118,7 @@
             try {
                 const response = await fetch(`/expense/${expenseId}`, {
                     method: "DELETE",
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` }
                 });
 
                 if (response.status === 401) {
@@ -320,12 +136,12 @@
                 } else {
                     showStatus(data.detail || "Failed to delete expense.", "error");
                     buttonEl.disabled = false;
-                    buttonEl.textContent = "Delete Expense";
+                    buttonEl.textContent = "Delete";
                 }
             } catch (error) {
                 showStatus("Could not connect to the server.", "error");
                 buttonEl.disabled = false;
-                buttonEl.textContent = "Delete Expense";
+                buttonEl.textContent = "Delete";
             }
         }
 
@@ -345,25 +161,25 @@
 
                 const categoryCell = document.createElement("td");
                 const pill = document.createElement("span");
-                pill.className = "category-pill";
+                pill.className = "category-tag";
                 pill.textContent = expense.cat || "Other";
                 categoryCell.appendChild(pill);
                 row.appendChild(categoryCell);
 
                 const descCell = document.createElement("td");
-                descCell.textContent = expense.desc || "-";
+                descCell.textContent = (expense.desc && expense.desc !== "None") ? expense.desc : "-";
                 row.appendChild(descCell);
 
                 const amountCell = document.createElement("td");
-                amountCell.className = "amount";
+                amountCell.className = "amount-cell";
                 amountCell.textContent = `₹${Number(expense.amount).toLocaleString("en-IN")}`;
                 row.appendChild(amountCell);
 
                 const actionCell = document.createElement("td");
                 const delBtn = document.createElement("button");
                 delBtn.type = "button";
-                delBtn.className = "delete-btn";
-                delBtn.textContent = "Delete Expense";
+                delBtn.className = "btn-delete";
+                delBtn.textContent = "Delete";
                 delBtn.addEventListener("click", () => deleteExpense(expense.id, delBtn));
                 actionCell.appendChild(delBtn);
                 row.appendChild(actionCell);
@@ -371,8 +187,7 @@
                 tableBody.appendChild(row);
             });
 
-            expenseCount.textContent =
-                `${sorted.length} ${sorted.length === 1 ? "expense" : "expenses"}`;
+            expenseCount.textContent = `${sorted.length} ${sorted.length === 1 ? "expense" : "expenses"}`;
             emptyState.style.display = sorted.length === 0 ? "block" : "none";
         }
 
@@ -386,9 +201,7 @@
             try {
                 const response = await fetch("/view", {
                     method: "GET",
-                    headers: {
-                        "Authorization": `Bearer ${token}`
-                    }
+                    headers: { "Authorization": `Bearer ${token}` }
                 });
 
                 if (response.status === 401) {
